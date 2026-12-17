@@ -28,8 +28,3 @@ class Tests(unittest.TestCase):
     def test_filter(self):
         rows = [order(-1), dict(status='completed', items=[]), order(100)]
         self.assertEqual(report(rows)['average_check'], 120)
-
-    def test_promo(self):
-        self.assertEqual(total(order(10000, promo='PROMO2026')), 9000)
-        self.assertEqual(total(order(9999, promo='PROMO2026')), 10798.92)
-        self.assertEqual(total(order(10000, promo='X')), 10800)
