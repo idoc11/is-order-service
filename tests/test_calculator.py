@@ -28,3 +28,6 @@ class Tests(unittest.TestCase):
     def test_filter(self):
         rows = [order(-1), dict(status='completed', items=[]), order(100)]
         self.assertEqual(report(rows)['average_check'], 120)
+
+    def test_rollback(self):
+        self.assertEqual(total(order(10000, promo='PROMO2026')), 10800)
